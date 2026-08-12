@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BHARAT | Architecture | House Planning | Building Construction</title>
+
+  <meta name="description"
+        content="Bharat provides house planning, architectural design, 3D visualization and building construction services in Bareilly, Nawabganj and nearby areas.">
+
+  <meta name="keywords"
+        content="Bharat architecture, house plan Bareilly, house planning Bareilly, building construction Bareilly, architect Bareilly, house elevation Bareilly, 3D house design">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+        <img src="bharat-photo.jpg" alt="">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --black: #111111;
+      --dark: #181818;
+      --grey: #666666;
+      --light-grey: #f4f4f2;
+      --border: #ddddda;
+      --white: #ffffff;
+      --accent: #b28a55;
+      --accent-dark: #8d693d;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Montserrat", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    /* ================= HEADER ================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: "Montserrat", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-button {
+      padding: 11px 18px;
+      background: var(--black);
+      color: white !important;
+      border-radius: 3px;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      min-height: 100vh;
+      padding-top: 76px;
+      background: #f7f7f5;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 70px;
+      align-items: center;
+      padding: 70px 0;
+    }
+
+    .eyebrow {
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 5.5vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -3px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-text {
+      color: var(--grey);
+      max-width: 650px;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 23px;
+      border: 1px solid var(--black);
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: white;
+    }
+
+    .btn-dark:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-light:hover {
+      background: var(--black);
+      color: white;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+    }
+
+    .hero-photo {
+      height: 590px;
+      object-fit: cover;
+      background: #ddd;
+    }
+
+    .photo-card {
+      position: absolute;
+      bottom: -25px;
+      left: -30px;
+      background: white;
+      padding: 20px 24px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+      border-left: 4px solid var(--accent);
+    }
+
+    .photo-card strong {
+      display: block;
+      font-family: "Montserrat";
+      font-size: 20px;
+    }
+
+    .photo-card small {
+      color: var(--grey);
+    }
+
+    /* ================= SECTION ================= */
+
+    section {
+      padding: 105px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 50px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+    }
+
+    .section-description {
+      color: var(--grey);
+      max-width: 510px;
+    }
+
+    /* ================= SERVICES ================= */
+
+    .services {
+      background: white;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .service-card {
+      min-height: 240px;
+      padding: 30px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: 0.35s;
+    }
+
+    .service-card:hover {
+      background: var(--black);
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    .service-number {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 55px;
+    }
+
+    .service-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--grey);
+      font-size: 14px;
+    }
+
+    .service-card:hover p {
+      color: #cfcfcf;
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about {
+      background: var(--light-grey);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-photo {
+      height: 580px;
+      object-fit: cover;
+    }
+
+    .about-content h2 {
+      font-size: clamp(35px, 4vw, 54px);
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .about-content > p {
+      color: var(--grey);
+      margin-bottom: 22px;
+    }
+
+    .about-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin: 30px 0;
+    }
+
+    .about-list div {
+      background: white;
+      padding: 14px;
+      border-left: 3px solid var(--accent);
+      font-size: 14px;
+    }
+
+    .professional-info {
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 20px;
+    }
+
+    .info-row span:first-child {
+      color: var(--grey);
+    }
+
+    .info-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* ================= DETAILED SERVICES ================= */
+
+    .detailed-services {
+      background: white;
+    }
+
+    .service-detail {
+      display: grid;
+      grid-template-columns: 90px 1fr 1fr;
+      gap: 30px;
+      padding: 45px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-number {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .service-detail h3 {
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
+
+    .service-detail p {
+      color: var(--grey);
+      font-size: 15px;
+    }
+
+    .detail-list {
+      list-style: none;
+      color: var(--grey);
+      font-size: 14px;
+    }
+
+    .detail-list li {
+      margin-bottom: 9px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .detail-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ================= PROJECTS ================= */
+
+    .projects {
+      background: #f5f5f3;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+      background: #ddd;
+    }
+
+    .project-card:nth-child(1) {
+      grid-column: span 7;
+    }
+
+    .project-card:nth-child(2) {
+      grid-column: span 5;
+    }
+
+    .project-card:nth-child(3),
+    .project-card:nth-child(4),
+    .project-card:nth-child(5) {
+      grid-column: span 4;
+    }
+
+    .project-card img {
+      height: 100%;
+      min-height: 420px;
+      transition: 0.6s;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .project-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 30px;
+      color: white;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      padding-top: 100px;
+    }
+
+    .project-overlay small {
+      color: #ddd;
+    }
+
+    .project-overlay h3 {
+      font-size: 23px;
+      margin: 5px 0;
+    }
+
+    /* ================= PROCESS ================= */
+
+    .process {
+      background: var(--black);
+      color: white;
+    }
+
+    .process .section-label {
+      color: #c9a878;
+    }
+
+    .process .section-description {
+      color: #aaa;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1px;
+      background: #3a3a3a;
+      margin-top: 50px;
+    }
+
+    .process-card {
+      background: var(--black);
+      padding: 30px 20px;
+      min-height: 210px;
+    }
+
+    .process-card span {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .process-card h3 {
+      font-size: 17px;
+      margin-top: 45px;
+      margin-bottom: 10px;
+    }
+
+    .process-card p {
+      font-size: 13px;
+      color: #999;
+    }
+
+    /* ================= CTA ================= */
+
+    .cta {
+      padding: 100px 0;
+      background: var(--accent);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(36px, 5vw, 65px);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      max-width: 620px;
+      margin: auto auto 30px;
+      color: #f5eee6;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cta .btn-dark {
+      border-color: white;
+    }
+
+    .cta .btn-light {
+      background: white;
+      border-color: white;
+    }
+
+    /* ================= CONTACT ================= */
+
+    .contact {
+      background: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact h2 {
+      font-size: clamp(36px, 4vw, 55px);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .contact-text {
+      color: var(--grey);
+      margin-bottom: 35px;
+    }
+
+    .contact-details {
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    .contact-item strong {
+      font-size: 16px;
+    }
+
+    .contact-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .map-box {
+      min-height: 450px;
+      background:
+        linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.08)),
+        url("https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+      display: flex;
+      align-items: end;
+      padding: 25px;
+    }
+
+    .map-label {
+      background: white;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .map-label strong {
+      font-family: "Montserrat";
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      background: #101010;
+      color: white;
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 45px;
+    }
+
+    .footer-logo {
+      font-family: "Montserrat";
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .footer-logo span {
+      color: var(--accent);
+    }
+
+    footer p {
+      color: #888;
+      font-size: 14px;
+      margin-top: 15px;
+      max-width: 400px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #999;
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .copyright {
+      padding-top: 22px;
+      border-top: 1px solid #292929;
+      color: #777;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* ================= FLOATING WHATSAPP ================= */
+
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 27px;
+      font-weight: bold;
+      z-index: 999;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width: 900px) {
+
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: white;
+        display: none;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .hero-photo {
+        height: 520px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service-detail {
+        grid-template-columns: 60px 1fr;
+      }
+
+      .service-detail .detail-list {
+        grid-column: 2;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .project-card:nth-child(n) {
+        grid-column: span 6;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+
+      section {
+        padding: 75px 0;
+      }
+
+      .hero {
+        padding-top: 76px;
+      }
+
+      .hero-grid {
+        padding: 50px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-photo {
+        height: 440px;
+      }
+
+      .photo-card {
+        left: 15px;
+        bottom: -20px;
+      }
+
+      .section-header {
+        display: block;
+      }
+
+      .section-description {
+        margin-top: 18px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-list {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo {
+        height: 450px;
+      }
+
+      .service-detail {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .service-detail .detail-list {
+        grid-column: auto;
+        margin-top: 15px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-card:nth-child(n) {
+        grid-column: span 12;
+        min-height: 350px;
+      }
+
+      .project-card img {
+        min-height: 350px;
+      }
+
+      .contact-grid {
+        gap: 40px;
+      }
+
+      .contact-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .copyright {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+  <div class="container nav">
+
+    <a href="#home" class="logo">
+      BHAR<span>AT</span>
+    </a>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact" class="nav-button">Contact</a></li>
+    </ul>
+
+  </div>
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="container hero-grid">
+
+    <div>
+
+      <div class="eyebrow">
+        Architecture • House Planning • Construction
+      </div>
+
+      <h1>
+        Your Dream Home,
+        <span>Planned & Built</span>
+        With Precision.
+      </h1>
+
+      <p class="hero-text">
+        I'm Bharat, an architecture student at Government College of
+        Architecture, Lucknow, providing residential house planning,
+        architectural design assistance and complete building construction
+        services in Bareilly and nearby areas.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-dark">
+          Get Your House Plan
+        </a>
+
+        <a href="https://wa.me/91XXXXXXXXXX"
+           class="btn btn-light">
+          Discuss Your Project
+        </a>
+      </div>
+
+    </div>
+
+
+    <div class="hero-photo-wrap">
+
+      <!-- Replace this file with your actual professional photograph -->
+      <img
+        src="bharat-photo.jpg"
+        alt="Bharat - Architecture and Building Construction Professional"
+        class="hero-photo">
+
+      <div class="photo-card">
+        <strong>Bharat</strong>
+        <small>Architecture • Planning • Construction</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= SERVICES AT A GLANCE ================= -->
+
+<section class="services" id="services">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div>
+        <div class="section-label">What We Do</div>
+
+        <h2 class="section-title">
+          From planning<br>
+          to execution.
+        </h2>
+      </div>
+
+      <p class="section-description">
+        Practical architectural planning and residential construction
+        services designed around your plot, lifestyle and budget.
+      </p>
+
+    </div>
+
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h3>House Plan Making</h3>
+        <p>
+          Practical floor plans designed according to your plot and family requirements.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h3>Building Planning</h3>
+        <p>
+          Residential building planning with functional layouts and efficient space use.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <h3>Elevation Design</h3>
+        <p>
+          Modern, contemporary, minimal and budget-friendly front elevations.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <h3>3D Visualization</h3>
+        <p>
+          Visualize the proposed exterior and architectural character before construction.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">05</div>
+        <h3>Building Construction</h3>
+        <p>
+          Residential construction assistance from initial preparation to finishing.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">06</div>
+        <h3>Complete Theka</h3>
+        <p>
+          Complete contractor work according to agreed scope and project requirements.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">07</div>
+        <h3>Construction Planning</h3>
+        <p>
+          Planning and coordination to connect architectural design with site execution.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">08</div>
+        <h3>Working Drawings</h3>
+        <p>
+          Detailed drawings and planning support for residential building projects.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+  <div class="container about-grid">
+
+    <div>
+      <img
+        src="bharat-photo.jpg"
+        alt="Bharat"
+        class="about-photo">
+    </div>
+
+    <div class="about-content">
+
+      <div class="section-label">About Bharat</div>
+
+      <h2>
+        Designing spaces
+        that work for real life.
+      </h2>
+
+      <p>
+        Hi, I'm Bharat.
+      </p>
+
+      <p>
+        I am currently pursuing my studies at Government College of
+        Architecture, Lucknow, and I work in the field of residential
+        building planning and construction.
+      </p>
+
+      <p>
+        My focus is on creating practical, functional and aesthetically
+        pleasing homes according to the client's requirements, site
+        conditions and budget.
+      </p>
+
+      <p>
+        Along with house planning and architectural work, I also undertake
+        building construction and complete theka/contract work, helping
+        clients manage the construction process from planning to execution.
+      </p>
+
+
+      <div class="about-list">
+
+        <div>✓ Client Requirements</div>
+        <div>✓ Plot Size & Shape</div>
+        <div>✓ Budget Planning</div>
+        <div>✓ Natural Light</div>
+        <div>✓ Ventilation</div>
+        <div>✓ Functional Spaces</div>
+        <div>✓ Structural Requirements</div>
+        <div>✓ Practical Construction</div>
+
+      </div>
+
+
+      <div class="professional-info">
+
+        <div class="info-row">
+          <span>Name</span>
+          <span>Bharat</span>
+        </div>
+
+        <div class="info-row">
+          <span>Profession</span>
+          <span>Architecture Student & Building Design/Construction Professional</span>
+        </div>
+
+        <div class="info-row">
+          <span>College</span>
+          <span>Government College of Architecture, Lucknow</span>
+        </div>
+
+        <div class="info-row">
+          <span>Base</span>
+          <span>Nawabganj, Bareilly</span>
+        </div>
+
+        <div class="info-row">
+          <span>Office</span>
+          <span>Sarvodaya Nagar, Bareilly</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= DETAILED SERVICES ================= -->
+
+<section class="detailed-services">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div>
+        <div class="section-label">Services</div>
+
+        <h2 class="section-title">
+          Complete residential<br>
+          solutions.
+        </h2>
+      </div>
+
+      <p class="section-description">
+        From a simple floor plan to complete construction,
+        every project is approached with practical planning.
+      </p>
+
+    </div>
+
+
+    <!-- 01 -->
+
+    <div class="service-detail">
+
+      <div class="detail-number">01</div>
+
+      <div>
+        <h3>House Plan Making</h3>
+
+        <p>
+          Residential house plans prepared according to plot dimensions,
+          family requirements and available space.
+        </p>
+      </div>
+
+      <ul class="detail-list">
+        <li>2D Floor Plans</li>
+        <li>Room Layout</li>
+        <li>Furniture Layout</li>
+        <li>Staircase Planning</li>
+        <li>Kitchen & Toilet Planning</li>
+        <li>Space Optimization</li>
+      </ul>
+
+    </div>
+
+
+    <!-- 02 -->
+
+    <div class="service-detail">
+
+      <div class="detail-number">02</div>
+
+      <div>
+        <h3>Residential Architectural Design</h3>
+
+        <p>
+          Planning and designing residential buildings with focus on
+          functionality, appearance and comfortable living.
+        </p>
+      </div>
+
+      <ul class="detail-list">
+        <li>Floor Plan</li>
+        <li>Front Elevation</li>
+        <li>Building Sections</li>
+        <li>Working Drawings</li>
+        <li>Design Development</li>
+        <li>3D Views</li>
+      </ul>
+
+    </div>
+
+
+    <!-- 03 -->
+
+    <div class="service-detail">
+
+      <div class="detail-number">03</div>
+
+      <div>
+        <h3>Front Elevation Design</h3>
+
+        <p>
+          Attractive exterior appearance designed according to
+          your preferred architectural style.
+        </p>
+      </div>
+
+      <ul class="detail-list">
+        <li>Modern</li>
+        <li>Contemporary</li>
+        <li>Minimal</li>
+        <li>Traditional</li>
+        <li>Budget-Friendly Designs</li>
+      </ul>
+
+    </div>
+
+
+    <!-- 04 -->
+
+    <div class="service-detail">
+
+      <div class="detail-number">04</div>
+
+      <div>
+        <h3>3D House Design</h3>
+
+        <p>
+          Visualize your proposed house before construction begins
+          with realistic architectural views.
+        </p>
+      </div>
+
+      <ul class="detail-list">
+        <li>Exterior Materials</li>
+        <li>Colours</li>
+        <li>Doors & Windows</li>
+        <li>Balcony</li>
+        <li>Entrance</li>
+        <li>Lighting</li>
+      </ul>
+
+    </div>
+
+
+    <!-- 05 -->
+
+    <div class="service-detail">
+
+      <div class="detail-number">05</div>
+
+      <div>
+        <h3>Building Construction</h3>
+
+        <p>
+          Residential building construction assistance from initial
+          site preparation through final finishing.
+        </p>
+      </div>
+
+      <ul class="detail-list">
+        <li>Site Preparation</li>
+        <li>Foundation</li>
+        <li>Structure</li>
+        <li>Brickwork</li>
+        <li>Plaster</li>
+        <li>Flooring</li>
+        <li>Electrical & Plumbing</li>
+        <li>Finishing</li>
+      </ul>
+
+    </div>
+
+
+    <!-- 06 -->
+
+    <div class="service-detail">
+
+      <div class="detail-number">06</div>
+
+      <div>
+        <h3>Complete Theka / Contractor Work</h3>
+
+        <p>
+          Complete construction solutions can be provided according
+          to the agreed project scope and requirements.
+        </p>
+      </div>
+
+      <ul class="detail-list">
+        <li>Scope of Work Finalization</li>
+        <li>Material Specifications</li>
+        <li>Project Requirements</li>
+        <li>Payment Schedule</li>
+        <li>Contract Terms</li>
+        <li>Construction Execution</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<section class="projects" id="projects">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div>
+        <div class="section-label">Portfolio</div>
+
+        <h2 class="section-title">
+          Selected work &<br>
+          architectural ideas.
+        </h2>
+      </div>
+
+      <p class="section-description">
+        
+      </p>
+
+    </div>
+
+
+    <div class="project-grid">
+
+      <div class="project-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=90"
+          alt="Modern Residential House">
+
+        <div class="project-overlay">
+          <small>Residential Design • Bareilly</small>
+          <h3>Modern Residential House</h3>
+          <small>House Planning + Elevation + Construction</small>
+        </div>
+
+      </div>
+
+
+      <div class="project-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=90"
+          alt="Modern Interior">
+
+        <div class="project-overlay">
+          <small>Interior Planning</small>
+          <h3>Contemporary Living Space</h3>
+          <small>Planning + Visualization</small>
+        </div>
+
+      </div>
+
+
+      <div class="project-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=90"
+          alt="Residential Interior">
+
+        <div class="project-overlay">
+          <small>Residential</small>
+          <h3>Interior Concept</h3>
+          <small>Space Planning</small>
+        </div>
+
+      </div>
+
+
+      <div class="project-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=90"
+          alt="House Design">
+
+        <div class="project-overlay">
+          <small>3D Visualization</small>
+          <h3>House Visualization</h3>
+          <small>Exterior Design</small>
+        </div>
+
+      </div>
+
+
+      <div class="project-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=90"
+          alt="Construction Project">
+
+        <div class="project-overlay">
+          <small>Construction</small>
+          <h3>Building Execution</h3>
+          <small>On-Site Construction</small>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= HOW WE WORK ================= -->
+
+<section class="process">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div>
+        <div class="section-label">How We Work</div>
+
+        <h2 class="section-title">
+          From your idea<br>
+          to your home.
+        </h2>
+      </div>
+
+      <p class="section-description">
+        A clear process helps keep planning, budgeting and construction
+        organized from beginning to completion.
+      </p>
+
+    </div>
+
+
+    <div class="process-grid">
+
+      <div class="process-card">
+        <span>01</span>
+        <h3>Discuss Requirements</h3>
+        <p>Understand your needs, lifestyle and expectations.
+          <img src="" alt="">
+        </p>
+      </div>
+
+      <div class="process-card">
+        <span>02</span>
+        <h3>Site Understanding</h3>
+        <p>Study plot dimensions, orientation and site conditions.</p>
+      </div>
+
+      <div class="process-card">
+        <span>03</span>
+        <h3>Design & Planning</h3>
+        <p>Develop floor plans, elevations and architectural concepts.</p>
+      </div>
+
+      <div class="process-card">
+        <span>04</span>
+        <h3>Estimate & Finalization</h3>
+        <p>Finalize scope, specifications, estimate and terms.</p>
+      </div>
+
+      <div class="process-card">
+        <span>05</span>
+        <h3>Construction</h3>
+        <p>Execute the project according to the agreed requirements.</p>
+      </div>
+
+      <div class="process-card">
+        <span>06</span>
+        <h3>Completion</h3>
+        <p>Complete finishing and handover of the project.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+  <div class="container">
+
+    <h2>Have a Plot?<br>Let's Plan Your Home.</h2>
+
+    <p>
+      Tell us about your plot size, requirements, budget and construction
+      needs. Let's discuss how your home can be planned and built.
+    </p>
+
+    <div class="cta-buttons">
+
+      <a href="tel:+91XXXXXXXXXX"
+         class="btn btn-dark">
+        Call Now: 9058797514
+      </a>
+
+      <a href="https://wa.me/91XXXXXXXXXX"
+         class="btn btn-light">
+        WhatsApp:9058797514
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+  <div class="container contact-grid">
+
+    <div>
+
+      <div class="section-label">Get In Touch</div>
+
+      <h2>
+        Let's plan something
+        great together.
+      </h2>
+
+      <p class="contact-text">
+        Have a plot and want to build your house?
+        Contact Bharat(9058797514) to discuss your requirements, plot size,
+        budget and construction needs.
+      </p>
+
+
+      <div class="contact-details">
+
+        <div class="contact-item">
+          <small>Office</small>
+          <strong>
+            Sarvodaya Nagar, Bareilly, Uttar Pradesh
+          </strong>
+        </div>
+
+        <div class="contact-item">
+          <small>Service Area</small>
+          <strong>
+            Nawabganj • Bareilly • Bareilly District & Nearby Areas
+          </strong>
+        </div>
+
+        <div class="contact-item">
+          <small>Phone</small>
+          <strong>
+            <a href="tel:+91XXXXXXXXXX">
+              +91 9058797514
+            </a>
+          </strong>
+        </div>
+
+        <div class="contact-item">
+          <small>WhatsApp</small>
+          <strong>
+            <a href="https://wa.me/91XXXXXXXXXX">
+              +919058797514
+            </a>
+          </strong>
+        </div>
+
+        <div class="contact-item">
+          <small>Email</small>
+          <strong>
+            bharatgupta2563@gmail.com
+          </strong>
+        </div>
+
+      </div>
+
+
+      <div class="contact-buttons">
+
+        <a href="tel:+919058797514"
+           class="btn btn-dark">
+          Call Now
+        </a>
+
+        <a href="https://wa.me/91XXXXXXXXXX"
+           class="btn btn-light">
+          WhatsApp Us
+        </a>
+
+        <a href="mailto:your@email.com"
+           class="btn btn-light">
+          Get a Quote
+        </a>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Sarvodaya+Nagar+Bareilly+Uttar+Pradesh"
+          target="_blank"
+          class="btn btn-light">
+          Get Directions
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="map-box">
+
+      <div class="map-label">
+        <small>SARVODAYA NAGAR</small>
+        <strong>Bareilly, Uttar Pradesh</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+
+        <div class="footer-logo">
+          BHAR<span>AT</span>
+        </div>
+
+        <p>
+          Architecture | House Planning | Building Construction
+        </p>
+
+        <p>
+          Nawabganj, Bareilly, Uttar Pradesh<br>
+          Office: Sarvodaya Nagar, Bareilly
+        </p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>Navigation</h4>
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="tel:+919058797514">Contact:9058797514</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>Services</h4>
+
+        <a href="#services">House Planning</a>
+        <a href="#services">Elevation Design</a>
+        <a href="#services">3D Visualization</a>
+        <a href="#services">Building Construction</a>
+        <a href="b">Complete Theka</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+      <span>
+        © 2026 Bharat Architecture. All Rights Reserved.
+      </span>
+
+      <span>
+        Designed for residential architecture & construction.
+      </span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- ================= FLOATING WHATSAPP ================= -->
+
+<a
+  href="https://wa.me/91XXXXXXXXxx"
+  class="whatsapp"
+  target="_blank"
+  aria-label="Chat on WhatsApp">9058797514
+  ☎️
+</a>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+  function toggleMenu() {
+    const menu = document.getElementById("navLinks");
+    menu.classList.toggle("active");
+  }
+
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      document.getElementById("navLinks")
+        .classList.remove("active");
+
+    });
+
+  });
+
+
+  // Add shadow to header when scrolling
+
+  window.addEventListener("scroll", function() {
+
+    const header = document.querySelector("header");
+
+    if (window.scrollY > 30) {
+      header.style.boxShadow = "0 5px 25px rgba(0,0,0,0.08)";
+    } else {
+      header.style.boxShadow = "none";
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
